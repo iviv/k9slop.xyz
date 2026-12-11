@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>k9slop: a Kubernetes viewer for macOS</title>
+<meta name="description" content="A native Kubernetes viewer for macOS in the spirit of k9s: every kind in two panels, why a pod is broken in plain words, logs from every pod, what changed, who uses what, and the kubectl command behind each view.">
+<meta name="theme-color" content="#22c1b0">
+<meta property="og:title" content="k9slop">
+<meta property="og:description" content="A native Kubernetes viewer for macOS, in the spirit of k9s: it reads your clusters and says why a pod is broken.">
+<meta property="og:image" content="https://k9slop.xyz/img/lead.png">
+<meta property="og:url" content="https://k9slop.xyz/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="preload" href="fonts/JetBrainsMono-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="k9slop.css?v=1">
+</head>
+<body id="top" class="k9">
+
+<header class="menubar">
+  <a class="brand" href="#top"><img src="img/icon.png" alt="">k9slop</a>
+  <a class="optional" href="#tour">Screenshots</a>
+  <a href="#download">Download</a>
+  <a href="https://slopcommander.xyz/">Slop Commander</a>
+</header>
+
+<main>
+
+<section class="frame active" aria-labelledby="name">
+  <span class="title">k9slop</span>
+  <div class="hero">
+    <div>
+      <h1 id="name">k9slop<small>a Kubernetes viewer for macOS 14 and later</small></h1>
+      <p class="lede">Your clusters in two panels, kept current as they change: a native app in the spirit of k9s that tells you why a pod is broken, in plain words, and shows the kubectl command behind everything it reads.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
+        <span class="meta">0.0.149 · Apple silicon · 4 MB · needs kubectl</span>
+      </div>
+      <p class="pair">It only reads: nothing on your clusters changes, a shell in a container aside. Made alongside <a href="#family">Slop Commander</a>, with its keys and themes.</p>
+    </div>
+    <img class="icon" src="img/icon.png" width="168" height="168" alt="The k9slop icon: two dark panels of rows with green, amber and red status dots on a teal squircle, an amber paw print in the corner">
+  </div>
+</section>
+
+<figure class="shot lead-shot">
+  <img src="img/lead.png" width="1600" height="1013" alt="k9slop in the Dracula theme: the pods in the zoo namespace on the left, coloured by health under chips counting failing, pending, running and completed pods; on the right, Why? for the pod crashy: keeps crashing, exits with code 1 about 3 seconds after it starts, with the evidence, its restarts over two hours and the next steps.">
+  <figcaption class="caption">
+    <h3>Two panels, and why</h3>
+    <p>Each panel lists any kind, kept current by watching it. Pods are coloured by health and counted in chips over the list. Details follows the selection in the other panel: Describe, YAML, Logs, Relationships and Why?.</p>
+    <p>Why? says what's wrong in plain words (it keeps crashing, it runs out of memory, it can't be scheduled), with the evidence for it and the next steps, each a key away.</p>
+    <p class="keys"><kbd>Tab</kbd> other panel · <kbd>⌃Q</kbd> list and details · <kbd>F3</kbd> … <kbd>F7</kbd> details</p>
+  </figcaption>
+</figure>
+
+<section class="frame" id="tour" aria-label="Screenshots">
+  <span class="title">Screenshots</span>
+  <div class="tour">
+
+    <figure>
+      <figcaption class="caption">
+        <h3>The namespace at a glance</h3>
+        <p>The Overview tiles the pods by health, the workloads with their replicas, Jobs and CronJobs, claims and Services. Under them, everything Why? would complain about, broken first.</p>
+        <p>Beside it, the node with what's in use and what its pods request, and the last hour's warnings, each counted.</p>
+        <p class="keys"><kbd>⇧⌘O</kbd> overview · <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↩</kbd> a problem's Why?</p>
+      </figcaption>
+      <div class="shot"><img src="img/overview.png" width="1600" height="1057" loading="lazy" alt="The Overview of the zoo namespace: tiles for 41 pods, 8 workloads, 5 jobs and a claim; Needs you lists nine broken or waiting objects in plain words; the node k3s-s1 with bars for CPU and memory; warnings from the last hour."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
+        <h3>Logs from every pod</h3>
+        <p>A Deployment's logs are all its pods' lines in time order, each with its pod's colour, and the level where a line states one. A strip over them shows the volume and where the warnings and errors fell.</p>
+        <p>Search with words, a regex, <code>pod:</code> or <code>level:</code>; a chip per pod hides or shows its lines.</p>
+        <p class="keys"><kbd>F5</kbd> logs · <kbd>s</kbd> pause · <kbd>/</kbd> search · <kbd>t</kbd> timestamps</p>
+      </figcaption>
+      <div class="shot"><img src="img/logs.png" width="1600" height="1057" loading="lazy" alt="The logs of the Deployment shop: eight pods' JSON lines interleaved in time order, each pod with a coloured chip, a WARN line marked in amber, and a volume strip with warnings and errors over the lines."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
+        <h3>What changed</h3>
+        <p>The Timeline is the last fifteen minutes in a namespace, newest first: what was created, what was changed and by whom (from each object's managedFields), and the events.</p>
+        <p>A rollout shows what it changed from the revision before it, a Deployment's, a StatefulSet's or a Helm release's.</p>
+        <p class="keys"><kbd>⇧⌘T</kbd> timeline</p>
+      </figcaption>
+      <div class="shot"><img src="img/timeline.png" width="1600" height="1057" loading="lazy" alt="The Timeline of the zoo namespace: events, creations and changes, newest first; the StatefulSet ledger rolled out revision 25, its colour changed from blue to red."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
+        <h3>Who uses what</h3>
+        <p>Relationships draws what an object owns, what sends it traffic and what it needs to run: here the Ingress, the Service that picks the pods, the ReplicaSet and its pods, a ConfigMap and the ServiceAccount.</p>
+        <p>Six styles, from a sentence with links to this map. The arrow keys move from box to box; <kbd>↩</kbd> shows the picked one's own relationships.</p>
+        <p class="keys"><kbd>F6</kbd> relationships</p>
+      </figcaption>
+      <div class="shot"><img src="img/relations.png" width="1600" height="756" loading="lazy" alt="The relationships of the Deployment web as a map: Ingress web routes web.zoo.test to Service web, which picks the Deployment's pods by app=web; the Deployment owns a ReplicaSet with two running pods, mounts the ConfigMap web-settings and runs as ServiceAccount default."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
+        <h3>Usage over time</h3>
+        <p><code>kubectl top</code> for the namespace's pods and the nodes, each with a graph of its CPU and its memory over the last minutes, busiest first, with the latest and the peak.</p>
+        <p>metrics-server keeps only the latest figures, so the graphs fill in while the page shows, and pick up where they were when it opens again.</p>
+        <p class="keys"><kbd>⇧⌘U</kbd> usage</p>
+      </figcaption>
+      <div class="shot"><img src="img/usage.png" width="1600" height="1057" loading="lazy" alt="The Usage page for the zoo namespace: the node k3s-s1 and every running pod, each with block graphs of CPU in blue and memory in purple over the last minutes, the latest figure and the peak."></div>
+    </figure>
+
+  </div>
+</section>
+
+<section class="frame" id="features" aria-label="More">
+  <span class="title">More</span>
+  <table class="listing">
+    <thead><tr><th>Name</th><th>What it does</th><th>Key</th></tr></thead>
+    <tbody>
+      <tr><td>Any kind</td><td>Every kind the cluster serves, custom resources with their own columns. Type any name kubectl takes, as in k9s.</td><td><kbd>:</kbd></td></tr>
+      <tr><td>Several kinds</td><td><code>:pods,svc,deploy</code> lists them together, each under its heading with its own columns.</td><td><kbd>:</kbd></td></tr>
+      <tr><td>Filter, Find</td><td>Narrow a list as you type, or find any object in the namespace by name.</td><td><kbd>/</kbd> <kbd>⌘P</kbd></td></tr>
+      <tr><td>Describe, YAML</td><td>As kubectl has them. A Secret's values stay hidden until you click one.</td><td><kbd>F3</kbd> <kbd>F4</kbd></td></tr>
+      <tr><td>Helm</td><td>Releases as <code>helm list</code> has them, with history, values and manifest, read from Helm's own Secrets.</td><td></td></tr>
+      <tr><td>Nodes</td><td>What each uses, as <code>kubectl top nodes</code>. <kbd>↩</kbd> on a node lists every pod on it.</td><td></td></tr>
+      <tr><td>Request log</td><td>Every request, with its kubectl command and the answer, raw or formatted. Secret values are masked.</td><td><kbd>⌘L</kbd></td></tr>
+      <tr><td>kubectl</td><td>Every list and page shows the command behind it; a click copies it.</td><td></td></tr>
+      <tr><td>Shell</td><td><code>kubectl exec -it</code> into a container, in your own terminal, once you confirm.</td><td></td></tr>
+      <tr><td>Who am I</td><td>Who the cluster takes you for, and every rule your role has in the namespace.</td><td><kbd>⇧⌘I</kbd></td></tr>
+      <tr><td>EKS</td><td>Paste the AWS keys your portal gives you, in any form it gives them. They stay in memory for that cluster's kubectl: never saved, never logged.</td><td><kbd>⌥⌘K</kbd></td></tr>
+      <tr><td>k9slop</td><td>From a terminal, <code>k9slop -n zoo deploy</code> opens that list in a new tab, kubectl's way.</td><td></td></tr>
+      <tr><td>Themes</td><td>Dracula, Nord, Tokyo Night, Solarized, GitHub and eleven more, light and dark. Pinch for the text size.</td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="limits">Not yet: changing anything. k9slop only reads (get, list and watch), except a shell in a container, opened in your terminal on your command. Writes will come one at a time, each confirmed with its kubectl command first. It never changes your kubeconfig.</p>
+</section>
+
+<section class="frame dialog" id="download" aria-labelledby="download-title">
+  <span class="title">Download</span>
+  <div class="download-head">
+    <div>
+      <h2 id="download-title">k9slop 0.0.149</h2>
+      <p class="meta">macOS 14 or later · Apple silicon · 4 MB zip</p>
+    </div>
+    <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
+  </div>
+  <ol>
+    <li>Unzip it and move <strong>k9slop</strong> to Applications.</li>
+    <li>It's signed ad hoc, not notarized by Apple, so macOS stops the first launch. Clear the download flag:
+      <pre><code>xattr -dr com.apple.quarantine /Applications/k9slop.app</code></pre>
+      or open it once, then choose Open Anyway in System Settings › Privacy &amp; Security.</li>
+    <li>It needs <code>kubectl</code> on your PATH, and reads your kubeconfig as kubectl does: <code>KUBECONFIG</code>, else <code>~/.kube/config</code>. More files can be added in Settings.</li>
+    <li>For the <code>k9slop</code> command, link it from a folder on your PATH:
+      <pre><code>ln -s /Applications/k9slop.app/Contents/SharedSupport/k9slop ~/.local/bin/k9slop</code></pre></li>
+  </ol>
+  <p class="note">Every release: <a href="https://github.com/iviv/k9slop.xyz/releases">github.com/iviv/k9slop.xyz/releases</a></p>
+</section>
+
+<section class="frame" id="family" aria-labelledby="family-title">
+  <span class="title">From the same workshop</span>
+  <div class="sibling">
+    <img src="img/slopcommander-icon.png" width="96" height="96" alt="The Slop Commander icon: two panels of file names, one with the cursor bar">
+    <div>
+      <h2 id="family-title">Slop Commander</h2>
+      <p>k9slop is Slop Commander's sibling for clusters, and keeps its habits:</p>
+      <ul>
+        <li>Two panels with tabs, <kbd>Tab</kbd> between them, and places that come back on the next launch.</li>
+        <li>The palette on <kbd>⌘K</kbd>, Back and Forward on <kbd>⌘[</kbd> <kbd>⌘]</kbd> or a swipe, Vim keys in the lists.</li>
+        <li>The same themes, shared with Slop Viewer (mdv), and JetBrains Mono.</li>
+      </ul>
+      <p><a href="https://slopcommander.xyz/">slopcommander.xyz</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  k9slop · by <a href="https://github.com/iviv">iviv</a> · made with AppKit and Swift 6 · the screenshots show a throwaway k3s cluster full of made-up trouble
+</footer>
+
+</main>
+
+<nav class="keybar" aria-label="Sections">
+  <a href="#top"><span class="n">1</span><span class="l">Top</span></a>
+  <a href="#tour"><span class="n">2</span><span class="l">Shots</span></a>
+  <a href="#features"><span class="n">3</span><span class="l">More</span></a>
+  <a href="#download"><span class="n">4</span><span class="l">Download</span></a>
+  <a href="https://slopcommander.xyz/"><span class="n">5</span><span class="l">Commander</span></a>
+  <span class="cell" aria-hidden="true"><span class="n">6</span></span>
+  <span class="cell" aria-hidden="true"><span class="n">7</span></span>
+  <span class="cell" aria-hidden="true"><span class="n">8</span></span>
+  <span class="cell" aria-hidden="true"><span class="n">9</span></span>
+  <a href="https://github.com/iviv/k9slop.xyz/releases"><span class="n">10</span><span class="l">Releases</span></a>
+</nav>
+
+</body>
+</html>

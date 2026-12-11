@@ -1,0 +1,26 @@
+/* k9slop's palette over the family's layout (style.css, as on slopcommander.xyz and slopviewer.xyz):
+   the deep teal of its icon's panels, the teal of its squircle, and the amber of its paw. */
+.k9 {
+  --bg: #071c2b;
+  --panel: #0b2a3d;
+  --panel-head: #0a2335;
+  --line: #5eead4;
+  --text: #e3f4f1;
+  --muted: #92b3b6;
+  --name: #7ff3e6;
+  --accent: #ffc857;
+  --bar: #22c1b0;
+  --bar-text: #04161f;
+  --cursor: rgba(94, 234, 212, 0.15);
+  --dialog: #d8e8e5;
+  --dialog-text: #0a2a3d;
+  --dialog-line: #0a2a3d;
+  --code-bg: #071c2b;
+  --code-text: #dff7f3;
+  --shot-line: rgba(94, 234, 212, 0.38);
+  --shadow: rgba(0, 0, 0, 0.55);
+}
+
+/* The family: a smaller sibling beside the first. */
+.k9 .family { display: grid; gap: 28px; }
+.k9 .family .sibling { align-items: center; }
