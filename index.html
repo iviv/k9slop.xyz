@@ -35,7 +35,7 @@
       <p class="lede">Your clusters in two panels, kept current as they change: a native app in the spirit of k9s that tells you why a pod is broken, in plain words, and shows the kubectl command behind everything it reads.</p>
       <div class="actions">
         <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
-        <span class="meta">0.0.149 · Apple silicon · 4 MB · needs kubectl</span>
+        <span class="meta">0.0.152 · Apple silicon · 4 MB · needs kubectl</span>
       </div>
       <p class="pair">It only reads: nothing on your clusters changes, a shell in a container aside. Made alongside <a href="#family">Slop Commander</a>, with its keys and themes.</p>
     </div>
@@ -125,7 +125,7 @@
       <tr><td>kubectl</td><td>Every list and page shows the command behind it; a click copies it.</td><td></td></tr>
       <tr><td>Shell</td><td><code>kubectl exec -it</code> into a container, in your own terminal, once you confirm.</td><td></td></tr>
       <tr><td>Who am I</td><td>Who the cluster takes you for, and every rule your role has in the namespace.</td><td><kbd>⇧⌘I</kbd></td></tr>
-      <tr><td>EKS</td><td>Paste the AWS keys your portal gives you, in any form it gives them. They stay in memory for that cluster's kubectl: never saved, never logged.</td><td><kbd>⌥⌘K</kbd></td></tr>
+      <tr><td>EKS</td><td>Paste the AWS keys your portal gives you, in any form, or run <code>k9slop</code> in a terminal that has them. k9slop signs in with them itself and gives kubectl only a token. They stay in memory, for 8 hours at most: never saved, never logged.</td><td><kbd>⌥⌘K</kbd></td></tr>
       <tr><td>k9slop</td><td>From a terminal, <code>k9slop -n zoo deploy</code> opens that list in a new tab, kubectl's way.</td><td></td></tr>
       <tr><td>Themes</td><td>Dracula, Nord, Tokyo Night, Solarized, GitHub and eleven more, light and dark. Pinch for the text size.</td><td></td></tr>
     </tbody>
@@ -137,7 +137,7 @@
   <span class="title">Download</span>
   <div class="download-head">
     <div>
-      <h2 id="download-title">k9slop 0.0.149</h2>
+      <h2 id="download-title">k9slop 0.0.152</h2>
       <p class="meta">macOS 14 or later · Apple silicon · 4 MB zip</p>
     </div>
     <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
