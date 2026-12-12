@@ -35,9 +35,9 @@
       <p class="lede">Your clusters in two panels, kept current as they change: a native app in the spirit of k9s that tells you why a pod is broken, in plain words, and shows the kubectl command behind everything it reads.</p>
       <div class="actions">
         <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
-        <span class="meta">0.0.152 · Apple silicon · 4 MB · needs kubectl</span>
+        <span class="meta">0.0.153 · Apple silicon · 4 MB · needs kubectl</span>
       </div>
-      <p class="pair">It only reads: nothing on your clusters changes, a shell in a container aside. Made alongside <a href="#family">Slop Commander</a>, with its keys and themes.</p>
+      <p class="pair">It only reads until you ask for a change: a restart, or a shell in a container, each confirmed with its kubectl command first. Made alongside <a href="#family">Slop Commander</a>, with its keys and themes.</p>
     </div>
     <img class="icon" src="img/icon.png" width="168" height="168" alt="The k9slop icon: two dark panels of rows with green, amber and red status dots on a teal squircle, an amber paw print in the corner">
   </div>
@@ -79,6 +79,16 @@
 
     <figure>
       <figcaption class="caption">
+        <h3>Restart, asked first</h3>
+        <p>Restart a Deployment, a StatefulSet or a DaemonSet, and k9slop says first what will happen, worked out from the workload: how many pods are replaced, how many at a time, and how many keep running. Below it, the one line that changes, the cluster's answer to a dry run, and the kubectl command that runs.</p>
+        <p>When a restart won't help, the sheet says why; when your role may not, it has the cluster's words and nothing to confirm. On production you type the name.</p>
+        <p class="keys"><kbd>⇧⌘R</kbd> restart · <kbd>↩</kbd> confirm · <kbd>Esc</kbd> cancel</p>
+      </figcaption>
+      <div class="shot"><img src="img/restart.png" width="1600" height="1074" loading="lazy" alt="A sheet over the window: Restart Deployment web? on k3s-dev, zoo, as system:admin. Its 2 pods are replaced, one at a time, so 2 keep running throughout. A diff adds one line, restartedAt; a tick says the cluster would take it, dry run, 63 ms; then the command, kubectl rollout restart deployment/web -n zoo, with Cancel and Restart."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
         <h3>What changed</h3>
         <p>The Timeline is the last fifteen minutes in a namespace, newest first: what was created, what was changed and by whom (from each object's managedFields), and the events.</p>
         <p>A rollout shows what it changed from the revision before it, a Deployment's, a StatefulSet's or a Helm release's.</p>
@@ -99,12 +109,32 @@
 
     <figure>
       <figcaption class="caption">
+        <h3>Find anything</h3>
+        <p>The palette finds any object in the namespace by part of its name, whatever its kind, and the namespaces too. Start with <code>:</code> for a kind to list, <code>&gt;</code> for a command or <code>/</code> for a filter.</p>
+        <p><kbd>↩</kbd> goes there in this panel, <kbd>⌘↩</kbd> in the other one.</p>
+        <p class="keys"><kbd>⌘K</kbd> palette · <kbd>⌘P</kbd> an object · <kbd>⇧⌘P</kbd> a command</p>
+      </figcaption>
+      <div class="shot"><img src="img/find.png" width="1600" height="1074" loading="lazy" alt="The palette under the location bar with shop typed: the Deployment shop as the best match, then its eight pods with the ReplicaSet that owns them, and three Helm release Secrets named shopfront; 12 found."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
         <h3>Usage over time</h3>
         <p><code>kubectl top</code> for the namespace's pods and the nodes, each with a graph of its CPU and its memory over the last minutes, busiest first, with the latest and the peak.</p>
         <p>metrics-server keeps only the latest figures, so the graphs fill in while the page shows, and pick up where they were when it opens again.</p>
         <p class="keys"><kbd>⇧⌘U</kbd> usage</p>
       </figcaption>
       <div class="shot"><img src="img/usage.png" width="1600" height="1057" loading="lazy" alt="The Usage page for the zoo namespace: the node k3s-s1 and every running pod, each with block graphs of CPU in purple and memory in cyan over the last fourteen minutes, the latest figure and the peak; the pods of a rollout come and go mid-graph."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
+        <h3>Who you are there</h3>
+        <p>The location bar says what your role may do on the cluster. A click says who the cluster takes you for, how you sign in and until when, and which kubeconfig it comes from.</p>
+        <p>Below that, what your role may read and change in this namespace, asked of the cluster itself, and every rule behind it.</p>
+        <p class="keys"><kbd>⇧⌘I</kbd> who am I</p>
+      </figcaption>
+      <div class="shot"><img src="img/who.png" width="1600" height="1074" loading="lazy" alt="The Who Am I popover for system:admin on k3s-dev: its groups, a client certificate valid until 28 November 2027, the context, kubeconfig file and versions, and ticks for reading pods, logs, events, Secrets and nodes and for changes: Shell, Delete pods, Port-forward, Scale and restart."></div>
     </figure>
 
   </div>
@@ -117,27 +147,26 @@
     <tbody>
       <tr><td>Any kind</td><td>Every kind the cluster serves, custom resources with their own columns. Type any name kubectl takes, as in k9s.</td><td><kbd>:</kbd></td></tr>
       <tr><td>Several kinds</td><td><code>:pods,svc,deploy</code> lists them together, each under its heading with its own columns.</td><td><kbd>:</kbd></td></tr>
-      <tr><td>Filter, Find</td><td>Narrow a list as you type, or find any object in the namespace by name.</td><td><kbd>/</kbd> <kbd>⌘P</kbd></td></tr>
+      <tr><td>Filter</td><td>Narrow a list as you type.</td><td><kbd>/</kbd></td></tr>
       <tr><td>Describe, YAML</td><td>As kubectl has them. A Secret's values stay hidden until you click one.</td><td><kbd>F3</kbd> <kbd>F4</kbd></td></tr>
       <tr><td>Helm</td><td>Releases as <code>helm list</code> has them, with history, values and manifest, read from Helm's own Secrets.</td><td></td></tr>
       <tr><td>Nodes</td><td>What each uses, as <code>kubectl top nodes</code>. <kbd>↩</kbd> on a node lists every pod on it.</td><td></td></tr>
-      <tr><td>Request log</td><td>Every request, with its kubectl command and the answer, raw or formatted. Secret values are masked.</td><td><kbd>⌘L</kbd></td></tr>
+      <tr><td>Request log</td><td>Every request, with its kubectl command and the answer, raw or formatted. Changes are marked, Secret values masked.</td><td><kbd>⌘L</kbd></td></tr>
       <tr><td>kubectl</td><td>Every list and page shows the command behind it; a click copies it.</td><td></td></tr>
-      <tr><td>Shell</td><td><code>kubectl exec -it</code> into a container, in your own terminal, once you confirm.</td><td></td></tr>
-      <tr><td>Who am I</td><td>Who the cluster takes you for, and every rule your role has in the namespace.</td><td><kbd>⇧⌘I</kbd></td></tr>
+      <tr><td>Shell</td><td><code>kubectl exec -it</code> into a container, in your own terminal, once you confirm.</td><td><kbd>⇧⌘S</kbd></td></tr>
       <tr><td>EKS</td><td>Paste the AWS keys your portal gives you, in any form, or run <code>k9slop</code> in a terminal that has them. k9slop signs in with them itself and gives kubectl only a token. They stay in memory, for 8 hours at most: never saved, never logged.</td><td><kbd>⌥⌘K</kbd></td></tr>
       <tr><td>k9slop</td><td>From a terminal, <code>k9slop -n zoo deploy</code> opens that list in a new tab, kubectl's way.</td><td></td></tr>
       <tr><td>Themes</td><td>Dracula, Nord, Tokyo Night, Solarized, GitHub and eleven more, light and dark. Pinch for the text size.</td><td></td></tr>
     </tbody>
   </table>
-  <p class="limits">Not yet: changing anything. k9slop only reads (get, list and watch), except a shell in a container, opened in your terminal on your command. Writes will come one at a time, each confirmed with its kubectl command first. It never changes your kubeconfig.</p>
+  <p class="limits">Not yet: deleting, scaling or editing. Until you ask for a change k9slop only reads (get, list and watch), and its connection to the cluster refuses anything else. What it can change so far is a restart, and a shell in a container opened in your terminal; more will come one at a time, each confirmed with its kubectl command first. It never changes your kubeconfig.</p>
 </section>
 
 <section class="frame dialog" id="download" aria-labelledby="download-title">
   <span class="title">Download</span>
   <div class="download-head">
     <div>
-      <h2 id="download-title">k9slop 0.0.152</h2>
+      <h2 id="download-title">k9slop 0.0.153</h2>
       <p class="meta">macOS 14 or later · Apple silicon · 4 MB zip</p>
     </div>
     <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
