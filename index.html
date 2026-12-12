@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>k9slop: a Kubernetes viewer for macOS</title>
-<meta name="description" content="A native Kubernetes viewer for macOS in the spirit of k9s: every kind in two panels, why a pod is broken in plain words, logs from every pod, what changed, who uses what, and the kubectl command behind each view.">
+<meta name="description" content="A native Kubernetes viewer for macOS. Diagnose failing pods, search logs across pods and copy the equivalent kubectl commands.">
 <meta name="theme-color" content="#22c1b0">
 <meta property="og:title" content="k9slop">
-<meta property="og:description" content="A native Kubernetes viewer for macOS, in the spirit of k9s: it reads your clusters and says why a pod is broken.">
+<meta property="og:description" content="A native Kubernetes viewer for macOS. Diagnose failing pods, search logs across pods and copy the equivalent kubectl commands.">
 <meta property="og:image" content="https://k9slop.xyz/img/lead.png">
 <meta property="og:url" content="https://k9slop.xyz/">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,24 +31,24 @@
   <span class="title">k9slop</span>
   <div class="hero">
     <div>
-      <h1 id="name">k9slop<small>a Kubernetes viewer for macOS 14 and later</small></h1>
-      <p class="lede">Your clusters in two panels, kept current as they change: a native app in the spirit of k9s that tells you why a pod is broken, in plain words, and shows the kubectl command behind everything it reads.</p>
+      <h1 id="name">k9slop<small>A native Kubernetes viewer for macOS 14 or later</small></h1>
+      <p class="lede">Select a pod in one panel and read its logs in the other. Press <kbd>F7</kbd> to see why it's failing.</p>
       <div class="actions">
         <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
-        <span class="meta">0.0.155 · Apple silicon · 4 MB · needs kubectl</span>
+        <span class="meta">0.0.155 · Apple silicon · 4 MB · Requires kubectl</span>
       </div>
-      <p class="pair">It only reads until you ask for a change: a restart, a pod deleted, or a shell in a container, each confirmed with its kubectl command first. Made alongside <a href="#family">Slop Commander</a>, with its keys and themes.</p>
+      <p class="pair">k9slop is read-only by default. Before you restart a workload, delete a pod or open a shell, it shows the <code>kubectl</code> command and asks you to confirm.</p>
     </div>
-    <img class="icon" src="img/icon.png" width="168" height="168" alt="The k9slop icon: two dark panels of rows with green, amber and red status dots on a teal squircle, an amber paw print in the corner">
+    <img class="icon" src="img/icon.png" width="168" height="168" alt="k9slop app icon">
   </div>
 </section>
 
 <figure class="shot lead-shot">
-  <img src="img/lead.png" width="1600" height="1013" alt="k9slop in the Dracula theme: the pods in the zoo namespace on the left, coloured by health under chips counting failing, pending, running and completed pods; on the right, Why? for the pod crashy: keeps crashing, exits with code 1 about 3 seconds after it starts, with the evidence, its restarts over two hours and the next steps.">
+  <img src="img/lead.png" width="1600" height="1013" alt="The pods in zoo on the left, with crashy selected. On the right, its Why? tab with the evidence, the restarts of the last two hours and the next steps.">
   <figcaption class="caption">
-    <h3>Two panels, and why</h3>
-    <p>Each panel lists any kind, kept current by watching it. Pods are coloured by health and counted in chips over the list. Details follows the selection in the other panel: Describe, YAML, Logs, Relationships and Why?.</p>
-    <p>Why? says what's wrong in plain words (it keeps crashing, it runs out of memory, it can't be scheduled), with the evidence for it and the next steps, each a key away.</p>
+    <h3>Why does this pod keep crashing?</h3>
+    <p>The container in <code>crashy</code> has restarted 2,422 times in 12 days.</p>
+    <p>The <strong>Why?</strong> tab shows that its startup command ends with <code>exit 1</code>. A restart just runs the same command again.</p>
     <p class="keys"><kbd>Tab</kbd> other panel · <kbd>⌃Q</kbd> list and details · <kbd>F3</kbd> … <kbd>F7</kbd> details</p>
   </figcaption>
 </figure>
@@ -59,102 +59,102 @@
 
     <figure>
       <figcaption class="caption">
-        <h3>The namespace at a glance</h3>
-        <p>The Overview tiles the pods by health, the workloads with their replicas, Jobs and CronJobs, claims and Services. Under them, everything Why? would complain about, broken first.</p>
-        <p>Beside it, the node with what's in use and what its pods request, and the last hour's warnings, each counted.</p>
-        <p class="keys"><kbd>⇧⌘O</kbd> overview · <kbd>↑</kbd> <kbd>↓</kbd> <kbd>↩</kbd> a problem's Why?</p>
+        <h3>Namespace overview</h3>
+        <p>Six pods are failing in <code>zoo</code>. Two more are pending.</p>
+        <p>One of them, <code>greedy</code>, requests 64 CPUs. The only node has two.</p>
+        <p class="keys"><kbd>⇧⌘O</kbd> overview · <kbd>↑</kbd> <kbd>↓</kbd> select · <kbd>↩</kbd> open Why?</p>
       </figcaption>
-      <div class="shot"><img src="img/overview.png" width="1600" height="1057" loading="lazy" alt="The Overview of the zoo namespace: tiles for 41 pods, 8 workloads, 5 jobs and a claim; Needs you lists nine broken or waiting objects in plain words; the node k3s-s1 with bars for CPU and memory; warnings from the last hour."></div>
+      <div class="shot"><img src="img/overview.png" width="1600" height="1057" loading="lazy" alt="Overview of the zoo namespace: counts of pods, workloads and jobs, nine objects that need attention, the node's CPU and memory, and recent warnings."></div>
     </figure>
 
     <figure>
       <figcaption class="caption">
-        <h3>Logs from every pod</h3>
-        <p>A Deployment's logs are all its pods' lines in time order, each with its pod's colour, and the level where a line states one. A strip over them shows the volume and where the warnings and errors fell.</p>
-        <p>Search with words, a regex, <code>pod:</code> or <code>level:</code>; a chip per pod hides or shows its lines.</p>
+        <h3>Logs across pods</h3>
+        <p>Follow logs from up to ten pods at once.</p>
+        <p>Search for <code>level:error payment</code> to find payment errors across all eight <code>shop</code> pods.</p>
         <p class="keys"><kbd>F5</kbd> logs · <kbd>s</kbd> pause · <kbd>/</kbd> search · <kbd>t</kbd> timestamps</p>
       </figcaption>
-      <div class="shot"><img src="img/logs.png" width="1600" height="1057" loading="lazy" alt="The logs of the Deployment shop: eight pods' JSON lines interleaved in time order, each pod with a coloured chip, a WARN line marked in amber, and a volume strip with warnings and errors over the lines."></div>
+      <div class="shot"><img src="img/logs.png" width="1600" height="1057" loading="lazy" alt="Logs from the eight shop pods. Each colour identifies a pod. Three payment errors are highlighted in red."></div>
     </figure>
 
     <figure>
       <figcaption class="caption">
-        <h3>Restart, asked first</h3>
-        <p>Restart a Deployment, a StatefulSet or a DaemonSet, and k9slop says first what will happen, worked out from the workload: how many pods are replaced, how many at a time, and how many keep running. Below it, the one line that changes, the cluster's answer to a dry run, and the kubectl command that runs.</p>
-        <p>When a restart won't help, the sheet says why; when your role may not, it has the cluster's words and nothing to confirm. On production you type the name.</p>
+        <h3>Preview a restart</h3>
+        <p>For <code>web</code>, Kubernetes waits until a new pod is ready before stopping an old one.</p>
+        <p>Review the dry run and the command before you confirm. In a context marked <strong>PROD</strong>, type the workload name.</p>
         <p class="keys"><kbd>⇧⌘R</kbd> restart · <kbd>↩</kbd> confirm · <kbd>Esc</kbd> cancel</p>
       </figcaption>
-      <div class="shot"><img src="img/restart.png" width="1600" height="1074" loading="lazy" alt="A sheet over the window: Restart Deployment web? on k3s-dev, zoo, as system:admin. Its 2 pods are replaced, one at a time, so 2 keep running throughout. A diff adds one line, restartedAt; a tick says the cluster would take it, dry run, 63 ms; then the command, kubectl rollout restart deployment/web -n zoo, with Cancel and Restart."></div>
+      <div class="shot"><img src="img/restart.png" width="1600" height="1074" loading="lazy" alt="The restart dialog for the Deployment web, with the annotation it adds, a successful dry run and the kubectl command."></div>
     </figure>
 
     <figure>
       <figcaption class="caption">
-        <h3>Delete a pod, knowing what comes back</h3>
-        <p>The sheet says what becomes of the pod, by what made it: another under a new name, the same name again for a StatefulSet's, the same node for a DaemonSet's, a retry for a Job's, or nothing at all.</p>
-        <p><kbd>↩</kbd> deletes only what the cluster puts back. Where nothing does, it cancels, Delete takes <kbd>⌘↩</kbd>, and Copy YAML gives you the pod to apply again. The selection goes on to the new pod.</p>
+        <h3>Will Kubernetes replace this pod?</h3>
+        <p>Here the ReplicaSet will create a new pod with a different name.</p>
+        <p>If Kubernetes won't replace the pod, Return cancels the deletion. <kbd>⌘↩</kbd> confirms it.</p>
         <p class="keys"><kbd>F8</kbd> delete pod · <kbd>Esc</kbd> cancel</p>
       </figcaption>
-      <div class="shot"><img src="img/delete.png" width="1600" height="1074" loading="lazy" alt="A sheet over the pods of the zoo namespace: Delete Pod web-75484c58f8-6lrrr? on k3s-dev, as system:admin. ReplicaSet web-75484c58f8 makes another at once, under a new name; this one gets 30 s to stop, and its log goes with it; the other pod is ready meanwhile. A tick says the cluster would take it, dry run, 64 ms; then the kubectl delete pod command, with Cancel and a red Delete."></div>
+      <div class="shot"><img src="img/delete.png" width="1600" height="1074" loading="lazy" alt="The dialog for deleting a web pod. It says the pod has 30 seconds to stop and the other web pod is ready."></div>
     </figure>
 
     <figure>
       <figcaption class="caption">
-        <h3>Until it's done</h3>
-        <p>kubectl answers long before the pods have changed. The bottom line follows a restart, or a deleted pod, until the new pods are ready, and says how long it took.</p>
-        <p>When one gets stuck it says why, here that no node has room for the new pod, with Why? a key away. A slow start isn't mistaken for a stuck one, and a pod that falls over within a minute of being ready is caught too.</p>
-        <p class="keys"><kbd>F7</kbd> why · <kbd>Esc</kbd> dismiss</p>
+        <h3>Track a restart</h3>
+        <p>k9slop keeps watching the rollout after <code>kubectl</code> returns.</p>
+        <p>The restart of <code>lonely</code> is stuck. Kubernetes can't schedule the new pod, so the old pod keeps running.</p>
+        <p class="keys"><kbd>F7</kbd> open Why? · <kbd>Esc</kbd> dismiss</p>
       </figcaption>
-      <div class="shot"><img src="img/follow.png" width="1600" height="721" loading="lazy" alt="Deployments on the left, their pods on the right: the new pod of the Deployment lonely is pending, unschedulable, beside the old one, still running. The bottom line says: lonely's restart is stuck: its new pod fits no node. The old one keeps running, 17 s, with the buttons Why? and Dismiss."></div>
+      <div class="shot"><img src="img/follow.png" width="1600" height="721" loading="lazy" alt="The Deployment lonely with one running pod and one pending pod. A warning at the bottom of the window has Why? and Dismiss buttons."></div>
     </figure>
 
     <figure>
       <figcaption class="caption">
         <h3>What changed</h3>
-        <p>The Timeline is the last fifteen minutes in a namespace, newest first: what was created, what was changed and by whom (from each object's managedFields), and the events.</p>
-        <p>A rollout shows what it changed from the revision before it, a Deployment's, a StatefulSet's or a Helm release's.</p>
+        <p>Timeline shows changes and events from the last 15 minutes in this namespace.</p>
+        <p>Revision 26 of <code>ledger</code> changed the <code>COLOUR</code> environment variable from <code>red</code> to <code>green</code>.</p>
         <p class="keys"><kbd>⇧⌘T</kbd> timeline</p>
       </figcaption>
-      <div class="shot"><img src="img/timeline.png" width="1600" height="1057" loading="lazy" alt="The Timeline of the zoo namespace: events, creations and changes, newest first; the StatefulSet ledger rolled out revision 25, its colour changed from blue to red."></div>
+      <div class="shot"><img src="img/timeline.png" width="1600" height="1057" loading="lazy" alt="Timeline for the zoo namespace. The ledger rollout lists the changed fields below the revision number."></div>
     </figure>
 
     <figure>
       <figcaption class="caption">
-        <h3>Who uses what</h3>
-        <p>Relationships draws what an object owns, what sends it traffic and what it needs to run: here the Ingress, the Service that picks the pods, the ReplicaSet and its pods, a ConfigMap and the ServiceAccount.</p>
-        <p>Six styles, from a sentence with links to this map. The arrow keys move from box to box; <kbd>↩</kbd> shows the picked one's own relationships.</p>
+        <h3>Where does traffic go?</h3>
+        <p>Follow requests for <code>web.zoo.test</code> through the Ingress and Service to the pods.</p>
+        <p>Select an object and press Return to see its connections.</p>
         <p class="keys"><kbd>F6</kbd> relationships</p>
       </figcaption>
-      <div class="shot"><img src="img/relations.png" width="1600" height="756" loading="lazy" alt="The relationships of the Deployment web as a map: Ingress web routes web.zoo.test to Service web, which picks the Deployment's pods by app=web; the Deployment owns a ReplicaSet with two running pods, mounts the ConfigMap web-settings and runs as ServiceAccount default."></div>
+      <div class="shot"><img src="img/relations.png" width="1600" height="756" loading="lazy" alt="Map of the Deployment web, with its Ingress, Service, ReplicaSet, two pods, ConfigMap and ServiceAccount."></div>
     </figure>
 
     <figure>
       <figcaption class="caption">
-        <h3>Find anything</h3>
-        <p>The palette finds any object in the namespace by part of its name, whatever its kind, and the namespaces too. Start with <code>:</code> for a kind to list, <code>&gt;</code> for a command or <code>/</code> for a filter.</p>
-        <p><kbd>↩</kbd> goes there in this panel, <kbd>⌘↩</kbd> in the other one.</p>
+        <h3>Find by name</h3>
+        <p>Type <code>shop</code> to find the Deployment, its eight pods and three matching Secrets.</p>
+        <p>Press <kbd>⌘↩</kbd> to open a result in the other panel.</p>
         <p class="keys"><kbd>⌘K</kbd> palette · <kbd>⌘P</kbd> an object · <kbd>⇧⌘P</kbd> a command</p>
       </figcaption>
-      <div class="shot"><img src="img/find.png" width="1600" height="1074" loading="lazy" alt="The palette under the location bar with shop typed: the Deployment shop as the best match, then its eight pods with the ReplicaSet that owns them, and three Helm release Secrets named shopfront; 12 found."></div>
+      <div class="shot"><img src="img/find.png" width="1600" height="1074" loading="lazy" alt="Search results for shop. The Deployment is the best match, above the pods and Secrets."></div>
     </figure>
 
     <figure>
       <figcaption class="caption">
-        <h3>Usage over time</h3>
-        <p><code>kubectl top</code> for the namespace's pods and the nodes, each with a graph of its CPU and its memory over the last minutes, busiest first, with the latest and the peak.</p>
-        <p>metrics-server keeps only the latest figures, so the graphs fill in while the page shows, and pick up where they were when it opens again.</p>
+        <h3>CPU and memory</h3>
+        <p>Compare current and peak usage for each pod and node.</p>
+        <p>k9slop collects samples every 15 seconds while Usage is open. Dots mark gaps in the data.</p>
         <p class="keys"><kbd>⇧⌘U</kbd> usage</p>
       </figcaption>
-      <div class="shot"><img src="img/usage.png" width="1600" height="1057" loading="lazy" alt="The Usage page for the zoo namespace: the node k3s-s1 and every running pod, each with block graphs of CPU in purple and memory in cyan over the last fourteen minutes, the latest figure and the peak; the pods of a rollout come and go mid-graph."></div>
+      <div class="shot"><img src="img/usage.png" width="1600" height="1057" loading="lazy" alt="CPU and memory graphs for the node and each running pod in zoo over the last 14 minutes."></div>
     </figure>
 
     <figure>
       <figcaption class="caption">
-        <h3>Who you are there</h3>
-        <p>The location bar says what your role may do on the cluster. A click says who the cluster takes you for, how you sign in and until when, and which kubeconfig it comes from.</p>
-        <p>Below that, what your role may read and change in this namespace, asked of the cluster itself, and every rule behind it.</p>
+        <h3>Who am I?</h3>
+        <p>Click your role to see your Kubernetes username and which kubeconfig you're using.</p>
+        <p>Check whether you can read logs or restart workloads in this namespace.</p>
         <p class="keys"><kbd>⇧⌘I</kbd> who am I</p>
       </figcaption>
-      <div class="shot"><img src="img/who.png" width="1600" height="1074" loading="lazy" alt="The Who Am I popover for system:admin on k3s-dev: its groups, a client certificate valid until 28 November 2027, the context, kubeconfig file and versions, and ticks for reading pods, logs, events, Secrets and nodes and for changes: Shell, Delete pods, Port-forward, Scale and restart."></div>
+      <div class="shot"><img src="img/who.png" width="1600" height="1074" loading="lazy" alt="Details for system:admin: its groups, certificate expiry date, context, kubeconfig and permissions in zoo."></div>
     </figure>
 
   </div>
@@ -165,21 +165,21 @@
   <table class="listing">
     <thead><tr><th>Name</th><th>What it does</th><th>Key</th></tr></thead>
     <tbody>
-      <tr><td>Any kind</td><td>Every kind the cluster serves, custom resources with their own columns. Type any name kubectl takes, as in k9s.</td><td><kbd>:</kbd></td></tr>
-      <tr><td>Several kinds</td><td><code>:pods,svc,deploy</code> lists them together, each under its heading with its own columns.</td><td><kbd>:</kbd></td></tr>
+      <tr><td>Any kind</td><td>List any Kubernetes resource, including custom ones. Type its name or short name, such as <code>:deploy</code>.</td><td><kbd>:</kbd></td></tr>
+      <tr><td>Several kinds</td><td>Type <code>:pods,svc,deploy</code> to list them together.</td><td><kbd>:</kbd></td></tr>
       <tr><td>Filter</td><td>Narrow a list as you type.</td><td><kbd>/</kbd></td></tr>
-      <tr><td>Describe, YAML</td><td>As kubectl has them. A Secret's values stay hidden until you click one.</td><td><kbd>F3</kbd> <kbd>F4</kbd></td></tr>
-      <tr><td>Helm</td><td>Releases as <code>helm list</code> has them, with history, values and manifest, read from Helm's own Secrets.</td><td></td></tr>
-      <tr><td>Nodes</td><td>What each uses, as <code>kubectl top nodes</code>. <kbd>↩</kbd> on a node lists every pod on it.</td><td></td></tr>
-      <tr><td>Request log</td><td>Every request, with its kubectl command and the answer, raw or formatted. Changes are marked, Secret values masked.</td><td><kbd>⌘L</kbd></td></tr>
-      <tr><td>kubectl</td><td>Every list and page shows the command behind it; a click copies it.</td><td></td></tr>
-      <tr><td>Shell</td><td><code>kubectl exec -it</code> into a container, in your own terminal, once you confirm.</td><td><kbd>⇧⌘S</kbd></td></tr>
-      <tr><td>EKS</td><td>Paste the AWS keys your portal gives you, in any form, or run <code>k9slop</code> in a terminal that has them. k9slop signs in with them itself and gives kubectl only a token. They stay in memory, for 8 hours at most: never saved, never logged.</td><td><kbd>⌥⌘K</kbd></td></tr>
-      <tr><td>k9slop</td><td>From a terminal, <code>k9slop -n zoo deploy</code> opens that list in a new tab, kubectl's way.</td><td></td></tr>
-      <tr><td>Themes</td><td>Dracula, Nord, Tokyo Night, Solarized, GitHub and eleven more, light and dark. Pinch for the text size.</td><td></td></tr>
+      <tr><td>Describe, YAML</td><td>Read an object's description or its YAML. Click a Secret value to reveal it.</td><td><kbd>F3</kbd> <kbd>F4</kbd></td></tr>
+      <tr><td>Helm</td><td>View a Helm release's history, values and manifest.</td><td></td></tr>
+      <tr><td>Nodes</td><td>See each node's CPU and memory use. Press Return to list its pods.</td><td></td></tr>
+      <tr><td>Request log</td><td>See every request k9slop makes and the response. Secret values stay hidden.</td><td><kbd>⌘L</kbd></td></tr>
+      <tr><td>kubectl</td><td>Click a <code>kubectl</code> command to copy it.</td><td></td></tr>
+      <tr><td>Shell</td><td>Open a shell in a container, in Terminal or iTerm.</td><td><kbd>⇧⌘S</kbd></td></tr>
+      <tr><td>EKS</td><td>Paste your AWS keys or run <code>k9slop</code> from a terminal that has them. The paste dialog tells you whether <code>kubectl</code> gets a token or the keys themselves. k9slop keeps the keys only in memory, for up to eight hours.</td><td><kbd>⌥⌘K</kbd></td></tr>
+      <tr><td>k9slop</td><td>Run <code>k9slop -n zoo deploy</code> to open a new tab listing Deployments in <code>zoo</code>.</td><td></td></tr>
+      <tr><td>Themes</td><td>Choose from 16 themes, including Dracula, Nord and Solarized. Pinch to change the text size.</td><td></td></tr>
     </tbody>
   </table>
-  <p class="limits">Not yet: scaling, editing, or deleting anything but a pod. Until you ask for a change k9slop only reads (get, list and watch), and its connection to the cluster refuses anything else. What it can do so far is restart a workload, delete a pod, and open a shell in a container, in your terminal; more will come one at a time, each confirmed with its kubectl command first. It never changes your kubeconfig.</p>
+  <p class="limits">Only pods can be deleted. Scaling and editing aren't supported. k9slop never changes your kubeconfig.</p>
 </section>
 
 <section class="frame dialog" id="download" aria-labelledby="download-title">
@@ -187,41 +187,34 @@
   <div class="download-head">
     <div>
       <h2 id="download-title">k9slop 0.0.155</h2>
-      <p class="meta">macOS 14 or later · Apple silicon · 4 MB zip</p>
+      <p class="meta">Requires macOS 14 or later, Apple silicon and kubectl · 4 MB</p>
     </div>
     <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
   </div>
   <ol>
-    <li>Unzip it and move <strong>k9slop</strong> to Applications.</li>
-    <li>It's signed ad hoc, not notarized by Apple, so macOS stops the first launch. Clear the download flag:
-      <pre><code>xattr -dr com.apple.quarantine /Applications/k9slop.app</code></pre>
-      or open it once, then choose Open Anyway in System Settings › Privacy &amp; Security.</li>
-    <li>It needs <code>kubectl</code> on your PATH, and reads your kubeconfig as kubectl does: <code>KUBECONFIG</code>, else <code>~/.kube/config</code>. More files can be added in Settings.</li>
-    <li>For the <code>k9slop</code> command, link it from a folder on your PATH:
+    <li>Unzip the download and move <strong>k9slop</strong> to Applications.</li>
+    <li>Open it. Apple hasn't notarized k9slop, so macOS blocks the first launch. To allow it, go to System Settings › Privacy &amp; Security and click <strong>Open Anyway</strong>. For help, see <a href="https://support.apple.com/en-us/102445">Apple's instructions</a>.</li>
+    <li>k9slop uses the same kubeconfig as <code>kubectl</code>. You can add other files in Settings.</li>
+    <li>Optional: to run <code>k9slop</code> from a terminal, link it into a folder on your PATH:
       <pre><code>ln -s /Applications/k9slop.app/Contents/SharedSupport/k9slop ~/.local/bin/k9slop</code></pre></li>
   </ol>
-  <p class="note">Every release: <a href="https://github.com/iviv/k9slop.xyz/releases">github.com/iviv/k9slop.xyz/releases</a></p>
+  <p class="note"><a href="https://github.com/iviv/k9slop.xyz/releases">Release notes and older versions</a></p>
 </section>
 
 <section class="frame" id="family" aria-labelledby="family-title">
-  <span class="title">From the same workshop</span>
+  <span class="title">See also</span>
   <div class="sibling">
-    <img src="img/slopcommander-icon.png" width="96" height="96" alt="The Slop Commander icon: two panels of file names, one with the cursor bar">
+    <img src="img/slopcommander-icon.png" width="96" height="96" alt="Slop Commander app icon">
     <div>
       <h2 id="family-title">Slop Commander</h2>
-      <p>k9slop is Slop Commander's sibling for clusters, and keeps its habits:</p>
-      <ul>
-        <li>Two panels with tabs, <kbd>Tab</kbd> between them, and places that come back on the next launch.</li>
-        <li>The palette on <kbd>⌘K</kbd>, Back and Forward on <kbd>⌘[</kbd> <kbd>⌘]</kbd> or a swipe, Vim keys in the lists.</li>
-        <li>The same themes, shared with Slop Viewer (mdv), and JetBrains Mono.</li>
-      </ul>
+      <p>Slop Commander is a file manager for macOS with the same two-panel layout, shortcuts and themes.</p>
       <p><a href="https://slopcommander.xyz/">slopcommander.xyz</a></p>
     </div>
   </div>
 </section>
 
 <footer>
-  k9slop · by <a href="https://github.com/iviv">iviv</a> · made with AppKit and Swift 6 · the screenshots show a throwaway k3s cluster full of made-up trouble
+  k9slop by <a href="https://github.com/iviv">iviv</a> · Built with AppKit and Swift 6 · The screenshots show a throwaway k3s cluster full of made-up trouble
 </footer>
 
 </main>
