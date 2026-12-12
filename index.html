@@ -35,9 +35,9 @@
       <p class="lede">Your clusters in two panels, kept current as they change: a native app in the spirit of k9s that tells you why a pod is broken, in plain words, and shows the kubectl command behind everything it reads.</p>
       <div class="actions">
         <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
-        <span class="meta">0.0.153 · Apple silicon · 4 MB · needs kubectl</span>
+        <span class="meta">0.0.155 · Apple silicon · 4 MB · needs kubectl</span>
       </div>
-      <p class="pair">It only reads until you ask for a change: a restart, or a shell in a container, each confirmed with its kubectl command first. Made alongside <a href="#family">Slop Commander</a>, with its keys and themes.</p>
+      <p class="pair">It only reads until you ask for a change: a restart, a pod deleted, or a shell in a container, each confirmed with its kubectl command first. Made alongside <a href="#family">Slop Commander</a>, with its keys and themes.</p>
     </div>
     <img class="icon" src="img/icon.png" width="168" height="168" alt="The k9slop icon: two dark panels of rows with green, amber and red status dots on a teal squircle, an amber paw print in the corner">
   </div>
@@ -85,6 +85,26 @@
         <p class="keys"><kbd>⇧⌘R</kbd> restart · <kbd>↩</kbd> confirm · <kbd>Esc</kbd> cancel</p>
       </figcaption>
       <div class="shot"><img src="img/restart.png" width="1600" height="1074" loading="lazy" alt="A sheet over the window: Restart Deployment web? on k3s-dev, zoo, as system:admin. Its 2 pods are replaced, one at a time, so 2 keep running throughout. A diff adds one line, restartedAt; a tick says the cluster would take it, dry run, 63 ms; then the command, kubectl rollout restart deployment/web -n zoo, with Cancel and Restart."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
+        <h3>Delete a pod, knowing what comes back</h3>
+        <p>The sheet says what becomes of the pod, by what made it: another under a new name, the same name again for a StatefulSet's, the same node for a DaemonSet's, a retry for a Job's, or nothing at all.</p>
+        <p><kbd>↩</kbd> deletes only what the cluster puts back. Where nothing does, it cancels, Delete takes <kbd>⌘↩</kbd>, and Copy YAML gives you the pod to apply again. The selection goes on to the new pod.</p>
+        <p class="keys"><kbd>F8</kbd> delete pod · <kbd>Esc</kbd> cancel</p>
+      </figcaption>
+      <div class="shot"><img src="img/delete.png" width="1600" height="1074" loading="lazy" alt="A sheet over the pods of the zoo namespace: Delete Pod web-75484c58f8-6lrrr? on k3s-dev, as system:admin. ReplicaSet web-75484c58f8 makes another at once, under a new name; this one gets 30 s to stop, and its log goes with it; the other pod is ready meanwhile. A tick says the cluster would take it, dry run, 64 ms; then the kubectl delete pod command, with Cancel and a red Delete."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
+        <h3>Until it's done</h3>
+        <p>kubectl answers long before the pods have changed. The bottom line follows a restart, or a deleted pod, until the new pods are ready, and says how long it took.</p>
+        <p>When one gets stuck it says why, here that no node has room for the new pod, with Why? a key away. A slow start isn't mistaken for a stuck one, and a pod that falls over within a minute of being ready is caught too.</p>
+        <p class="keys"><kbd>F7</kbd> why · <kbd>Esc</kbd> dismiss</p>
+      </figcaption>
+      <div class="shot"><img src="img/follow.png" width="1600" height="721" loading="lazy" alt="Deployments on the left, their pods on the right: the new pod of the Deployment lonely is pending, unschedulable, beside the old one, still running. The bottom line says: lonely's restart is stuck: its new pod fits no node. The old one keeps running, 17 s, with the buttons Why? and Dismiss."></div>
     </figure>
 
     <figure>
@@ -159,14 +179,14 @@
       <tr><td>Themes</td><td>Dracula, Nord, Tokyo Night, Solarized, GitHub and eleven more, light and dark. Pinch for the text size.</td><td></td></tr>
     </tbody>
   </table>
-  <p class="limits">Not yet: deleting, scaling or editing. Until you ask for a change k9slop only reads (get, list and watch), and its connection to the cluster refuses anything else. What it can change so far is a restart, and a shell in a container opened in your terminal; more will come one at a time, each confirmed with its kubectl command first. It never changes your kubeconfig.</p>
+  <p class="limits">Not yet: scaling, editing, or deleting anything but a pod. Until you ask for a change k9slop only reads (get, list and watch), and its connection to the cluster refuses anything else. What it can do so far is restart a workload, delete a pod, and open a shell in a container, in your terminal; more will come one at a time, each confirmed with its kubectl command first. It never changes your kubeconfig.</p>
 </section>
 
 <section class="frame dialog" id="download" aria-labelledby="download-title">
   <span class="title">Download</span>
   <div class="download-head">
     <div>
-      <h2 id="download-title">k9slop 0.0.153</h2>
+      <h2 id="download-title">k9slop 0.0.155</h2>
       <p class="meta">macOS 14 or later · Apple silicon · 4 MB zip</p>
     </div>
     <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
