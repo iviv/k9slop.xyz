@@ -35,9 +35,9 @@
       <p class="lede">Select a pod in one panel and read its logs in the other. Press <kbd>F7</kbd> to see why it's failing.</p>
       <div class="actions">
         <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
-        <span class="meta">0.0.155 · Apple silicon · 4 MB · Requires kubectl</span>
+        <span class="meta">0.0.157 · Apple silicon · 4 MB · Requires kubectl</span>
       </div>
-      <p class="pair">Before you restart a workload, delete a pod or open a shell, k9slop shows the <code>kubectl</code> command and asks you to confirm.</p>
+      <p class="pair">To restart workloads, delete pods and open shells, turn on <strong>Allow changes to clusters</strong> in Settings. Each time, k9slop shows the <code>kubectl</code> command and asks you to confirm.</p>
     </div>
     <img class="icon" src="img/icon.png" width="168" height="168" alt="k9slop app icon">
   </div>
@@ -171,7 +171,7 @@
       <tr><td>Describe, YAML</td><td>Read an object's description or its YAML. Click a Secret value to reveal it.</td><td><kbd>F3</kbd> <kbd>F4</kbd></td></tr>
       <tr><td>Helm</td><td>View a Helm release's history, values and manifest.</td><td></td></tr>
       <tr><td>Nodes</td><td>See each node's CPU and memory use. Press Return to list its pods.</td><td></td></tr>
-      <tr><td>Request log</td><td>See every request k9slop makes and the response. Secret values stay hidden.</td><td><kbd>⌘L</kbd></td></tr>
+      <tr><td>Request log</td><td>See every request k9slop makes and the response. Click <strong>Writes</strong> to see only restarts, deletions and shells. Secret values stay hidden.</td><td><kbd>⌘L</kbd></td></tr>
       <tr><td>kubectl</td><td>Click a <code>kubectl</code> command to copy it.</td><td></td></tr>
       <tr><td>Shell</td><td>Open a shell in a container, in Terminal or iTerm.</td><td><kbd>⇧⌘S</kbd></td></tr>
       <tr><td>EKS</td><td>Paste your AWS keys or run <code>k9slop</code> from a terminal that has them. The paste dialog tells you whether <code>kubectl</code> gets a token or the keys themselves. k9slop keeps the keys only in memory, for up to eight hours.</td><td><kbd>⌥⌘K</kbd></td></tr>
@@ -186,7 +186,7 @@
   <span class="title">Download</span>
   <div class="download-head">
     <div>
-      <h2 id="download-title">k9slop 0.0.155</h2>
+      <h2 id="download-title">k9slop 0.0.157</h2>
       <p class="meta">Requires macOS 14 or later, Apple silicon and kubectl · 4 MB</p>
     </div>
     <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
