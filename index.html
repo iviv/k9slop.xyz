@@ -35,9 +35,9 @@
       <p class="lede">Select a pod in one panel and read its logs in the other. Press <kbd>F7</kbd> to see why it's failing.</p>
       <div class="actions">
         <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
-        <span class="meta">0.0.165 · Apple silicon · 5 MB · Requires kubectl</span>
+        <span class="meta">0.0.168 · Apple silicon · 5 MB · Requires kubectl</span>
       </div>
-      <p class="pair">To scale and restart workloads, undo rollouts, delete pods and open shells, turn on <strong>Allow changes to clusters</strong> in Settings. Each time, k9slop shows the <code>kubectl</code> command and asks you to confirm.</p>
+      <p class="pair">To restart or scale workloads, undo rollouts, run CronJobs, cordon nodes, delete pods, forward ports or open shells, turn on <strong>Allow changes to clusters</strong> in Settings. Each time, k9slop shows the <code>kubectl</code> command and asks you to confirm.</p>
     </div>
     <img class="icon" src="img/icon.png" width="168" height="168" alt="k9slop app icon">
   </div>
@@ -109,6 +109,26 @@
 
     <figure>
       <figcaption class="caption">
+        <h3>Run a CronJob now</h3>
+        <p>Start <code>nightly</code> without waiting for 3 a.m. Its schedule stays the same.</p>
+        <p>k9slop follows the new Job and tells you whether it completed or failed.</p>
+        <p class="keys"><kbd>⌥⌘J</kbd> run now · <kbd>↩</kbd> confirm · <kbd>Esc</kbd> cancel</p>
+      </figcaption>
+      <div class="shot"><img src="img/run.png" width="1600" height="1074" loading="lazy" alt="The dialog for running the CronJob nightly now. It shows the new Job's name, image and command, and the kubectl command."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
+        <h3>Cordon a node</h3>
+        <p>After you cordon <code>k3s-s1</code>, no new pods start on it. The 58 pods already there keep running.</p>
+        <p>It's the only node in this cluster, so k9slop warns you, and Return cancels.</p>
+        <p class="keys"><kbd>⌥⌘N</kbd> cordon or uncordon · <kbd>⌘↩</kbd> confirm</p>
+      </figcaption>
+      <div class="shot"><img src="img/cordon.png" width="1600" height="1074" loading="lazy" alt="The dialog for cordoning the node k3s-s1. It warns that no other node can take pods and shows the field that changes and the kubectl command."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
         <h3>Will Kubernetes replace this pod?</h3>
         <p>Here the ReplicaSet will create a new pod with a different name.</p>
         <p>If Kubernetes won't replace the pod, Return cancels the deletion. <kbd>⌘↩</kbd> confirms it.</p>
@@ -145,6 +165,16 @@
         <p class="keys"><kbd>F6</kbd> relationships</p>
       </figcaption>
       <div class="shot"><img src="img/relations.png" width="1600" height="756" loading="lazy" alt="Map of the Deployment web, with its Ingress, Service, ReplicaSet, two pods, ConfigMap and ServiceAccount."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
+        <h3>Forward a port</h3>
+        <p>Open <code>localhost:8080</code> in your browser to reach the Service <code>web</code>.</p>
+        <p>If its pod is replaced, k9slop connects to another one.</p>
+        <p class="keys"><kbd>⌥⌘P</kbd> port forward · <kbd>↩</kbd> confirm · <kbd>Esc</kbd> cancel</p>
+      </figcaption>
+      <div class="shot"><img src="img/forward.png" width="1600" height="1074" loading="lazy" alt="The dialog for forwarding a port to the Service web. Port 80 of the Service goes to localhost:8080, and the dialog says that 8080 is free."></div>
     </figure>
 
     <figure>
@@ -191,7 +221,7 @@
       <tr><td>Describe, YAML</td><td>Read an object's description or its YAML. Click a Secret value to reveal it.</td><td><kbd>F3</kbd> <kbd>F4</kbd></td></tr>
       <tr><td>Helm</td><td>View a Helm release's history, values and manifest.</td><td></td></tr>
       <tr><td>Nodes</td><td>See each node's CPU and memory use. Press Return to list its pods.</td><td></td></tr>
-      <tr><td>Request log</td><td>See every request k9slop makes and the response. Click <strong>Writes</strong> to see only changes and shells. Secret values stay hidden.</td><td><kbd>⌘L</kbd></td></tr>
+      <tr><td>Request log</td><td>See every request k9slop makes and the response. Click <strong>Writes</strong> to see only changes, shells and port forwards. Secret values stay hidden.</td><td><kbd>⌘L</kbd></td></tr>
       <tr><td>kubectl</td><td>Click a <code>kubectl</code> command to copy it.</td><td></td></tr>
       <tr><td>Shell</td><td>Open a shell in a container, in Terminal or iTerm.</td><td><kbd>⇧⌘S</kbd></td></tr>
       <tr><td>EKS</td><td>Paste your AWS keys or run <code>k9slop</code> from a terminal that has them. The paste dialog tells you whether <code>kubectl</code> gets a token or the keys themselves. k9slop keeps the keys only in memory, for up to eight hours.</td><td><kbd>⌥⌘K</kbd></td></tr>
@@ -206,7 +236,7 @@
   <span class="title">Download</span>
   <div class="download-head">
     <div>
-      <h2 id="download-title">k9slop 0.0.165</h2>
+      <h2 id="download-title">k9slop 0.0.168</h2>
       <p class="meta">Requires macOS 14 or later, Apple silicon and kubectl · 5 MB</p>
     </div>
     <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
