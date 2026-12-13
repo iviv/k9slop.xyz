@@ -35,7 +35,7 @@
       <p class="lede">Select a pod in one panel and read its logs in the other. Press <kbd>F7</kbd> to see why it's failing.</p>
       <div class="actions">
         <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
-        <span class="meta">0.0.157 · Apple silicon · 4 MB · Requires kubectl</span>
+        <span class="meta">0.0.159 · Apple silicon · 4 MB · Requires kubectl</span>
       </div>
       <p class="pair">To restart workloads, delete pods and open shells, turn on <strong>Allow changes to clusters</strong> in Settings. Each time, k9slop shows the <code>kubectl</code> command and asks you to confirm.</p>
     </div>
@@ -47,7 +47,7 @@
   <img src="img/lead.png" width="1600" height="1013" alt="The pods in zoo on the left, with crashy selected. On the right, its Why? tab with the evidence, the restarts of the last two hours and the next steps.">
   <figcaption class="caption">
     <h3>Why does this pod keep crashing?</h3>
-    <p>The container in <code>crashy</code> has restarted 2,422 times in 12 days.</p>
+    <p>The container in <code>crashy</code> has restarted 2,736 times in 14 days.</p>
     <p>The <strong>Why?</strong> tab shows that its startup command ends with <code>exit 1</code>. A restart just runs the same command again.</p>
     <p class="keys"><kbd>Tab</kbd> other panel · <kbd>⌃Q</kbd> list and details · <kbd>F3</kbd> … <kbd>F7</kbd> details</p>
   </figcaption>
@@ -74,7 +74,7 @@
         <p>Search for <code>level:error payment</code> to find payment errors across all eight <code>shop</code> pods.</p>
         <p class="keys"><kbd>F5</kbd> logs · <kbd>s</kbd> pause · <kbd>/</kbd> search · <kbd>t</kbd> timestamps</p>
       </figcaption>
-      <div class="shot"><img src="img/logs.png" width="1600" height="1057" loading="lazy" alt="Logs from the eight shop pods. Each colour identifies a pod. Three payment errors are highlighted in red."></div>
+      <div class="shot"><img src="img/logs.png" width="1600" height="1057" loading="lazy" alt="Logs from the eight shop pods. Each colour identifies a pod. Two payment errors are highlighted in red."></div>
     </figure>
 
     <figure>
@@ -84,7 +84,7 @@
         <p>Review the dry run and the command before you confirm. In a context marked <strong>PROD</strong>, type the workload name.</p>
         <p class="keys"><kbd>⇧⌘R</kbd> restart · <kbd>↩</kbd> confirm · <kbd>Esc</kbd> cancel</p>
       </figcaption>
-      <div class="shot"><img src="img/restart.png" width="1600" height="1074" loading="lazy" alt="The restart dialog for the Deployment web, with the annotation it adds, a successful dry run and the kubectl command."></div>
+      <div class="shot"><img src="img/restart.png" width="1600" height="1074" loading="lazy" alt="The restart dialog for the Deployment web, with the annotation it changes, a successful dry run and the kubectl command."></div>
     </figure>
 
     <figure>
@@ -111,7 +111,7 @@
       <figcaption class="caption">
         <h3>What changed</h3>
         <p>Timeline shows changes and events from the last 15 minutes in this namespace.</p>
-        <p>Revision 26 of <code>ledger</code> changed the <code>COLOUR</code> environment variable from <code>red</code> to <code>green</code>.</p>
+        <p>Revision 349 of <code>ledger</code> changed the <code>COLOUR</code> environment variable from <code>blue</code> to <code>red</code>.</p>
         <p class="keys"><kbd>⇧⌘T</kbd> timeline</p>
       </figcaption>
       <div class="shot"><img src="img/timeline.png" width="1600" height="1057" loading="lazy" alt="Timeline for the zoo namespace. The ledger rollout lists the changed fields below the revision number."></div>
@@ -186,7 +186,7 @@
   <span class="title">Download</span>
   <div class="download-head">
     <div>
-      <h2 id="download-title">k9slop 0.0.157</h2>
+      <h2 id="download-title">k9slop 0.0.159</h2>
       <p class="meta">Requires macOS 14 or later, Apple silicon and kubectl · 4 MB</p>
     </div>
     <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
