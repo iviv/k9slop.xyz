@@ -35,9 +35,9 @@
       <p class="lede">Select a pod in one panel and read its logs in the other. Press <kbd>F7</kbd> to see why it's failing.</p>
       <div class="actions">
         <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
-        <span class="meta">0.0.159 · Apple silicon · 4 MB · Requires kubectl</span>
+        <span class="meta">0.0.161 · Apple silicon · 5 MB · Requires kubectl</span>
       </div>
-      <p class="pair">To restart workloads, delete pods and open shells, turn on <strong>Allow changes to clusters</strong> in Settings. Each time, k9slop shows the <code>kubectl</code> command and asks you to confirm.</p>
+      <p class="pair">To scale and restart workloads, undo rollouts, delete pods and open shells, turn on <strong>Allow changes to clusters</strong> in Settings. Each time, k9slop shows the <code>kubectl</code> command and asks you to confirm.</p>
     </div>
     <img class="icon" src="img/icon.png" width="168" height="168" alt="k9slop app icon">
   </div>
@@ -89,6 +89,26 @@
 
     <figure>
       <figcaption class="caption">
+        <h3>Undo a rollout</h3>
+        <p>The new pod of <code>typo</code> can't pull <code>busybox:1.73</code>. Two pods from revision 3 are still running.</p>
+        <p>k9slop suggests going back to revision 3. Select another revision to see what it would change.</p>
+        <p class="keys"><kbd>⌥⌘R</kbd> undo rollout · <kbd>↑</kbd> <kbd>↓</kbd> select a revision · <kbd>↩</kbd> confirm</p>
+      </figcaption>
+      <div class="shot"><img src="img/undo.png" width="1600" height="1074" loading="lazy" alt="The dialog for undoing a rollout of the Deployment typo. It lists four revisions, with revision 3 selected, and shows the image changing from busybox:1.73 to busybox:1.37."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
+        <h3>Scale a workload</h3>
+        <p>Scaling <code>db</code> from 3 to 1 stops <code>db-2</code>, then <code>db-1</code>. Their volumes stay.</p>
+        <p>If an autoscaler will change the number back, k9slop warns you first.</p>
+        <p class="keys"><kbd>⌥⌘S</kbd> scale · <kbd>↑</kbd> <kbd>↓</kbd> change the number · <kbd>↩</kbd> confirm</p>
+      </figcaption>
+      <div class="shot"><img src="img/scale.png" width="1600" height="1074" loading="lazy" alt="The dialog for scaling the StatefulSet db to 1 pod. It names the pods that stop, warns that the next kubectl apply puts 3 back, and shows the kubectl command."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
         <h3>Will Kubernetes replace this pod?</h3>
         <p>Here the ReplicaSet will create a new pod with a different name.</p>
         <p>If Kubernetes won't replace the pod, Return cancels the deletion. <kbd>⌘↩</kbd> confirms it.</p>
@@ -102,9 +122,9 @@
         <h3>Track a restart</h3>
         <p>k9slop keeps watching the rollout after <code>kubectl</code> returns.</p>
         <p>The restart of <code>lonely</code> is stuck. Kubernetes can't schedule the new pod, so the old pod keeps running.</p>
-        <p class="keys"><kbd>F7</kbd> open Why? · <kbd>Esc</kbd> dismiss</p>
+        <p class="keys"><kbd>⌥⌘R</kbd> undo rollout · <kbd>F7</kbd> open Why? · <kbd>Esc</kbd> dismiss</p>
       </figcaption>
-      <div class="shot"><img src="img/follow.png" width="1600" height="721" loading="lazy" alt="The Deployment lonely with one running pod and one pending pod. A warning at the bottom of the window has Why? and Dismiss buttons."></div>
+      <div class="shot"><img src="img/follow.png" width="1600" height="721" loading="lazy" alt="The Deployment lonely with one running pod and one pending pod. A warning at the bottom of the window has Undo Rollout, Why? and Dismiss buttons."></div>
     </figure>
 
     <figure>
@@ -151,7 +171,7 @@
       <figcaption class="caption">
         <h3>Who am I?</h3>
         <p>Click your role to see your Kubernetes username and which kubeconfig you're using.</p>
-        <p>Check whether you can read logs or restart workloads in this namespace.</p>
+        <p>Check whether you can read logs, or restart and scale workloads, in this namespace.</p>
         <p class="keys"><kbd>⇧⌘I</kbd> who am I</p>
       </figcaption>
       <div class="shot"><img src="img/who.png" width="1600" height="1074" loading="lazy" alt="Details for system:admin: its groups, certificate expiry date, context, kubeconfig and permissions in zoo."></div>
@@ -171,7 +191,7 @@
       <tr><td>Describe, YAML</td><td>Read an object's description or its YAML. Click a Secret value to reveal it.</td><td><kbd>F3</kbd> <kbd>F4</kbd></td></tr>
       <tr><td>Helm</td><td>View a Helm release's history, values and manifest.</td><td></td></tr>
       <tr><td>Nodes</td><td>See each node's CPU and memory use. Press Return to list its pods.</td><td></td></tr>
-      <tr><td>Request log</td><td>See every request k9slop makes and the response. Click <strong>Writes</strong> to see only restarts, deletions and shells. Secret values stay hidden.</td><td><kbd>⌘L</kbd></td></tr>
+      <tr><td>Request log</td><td>See every request k9slop makes and the response. Click <strong>Writes</strong> to see only changes and shells. Secret values stay hidden.</td><td><kbd>⌘L</kbd></td></tr>
       <tr><td>kubectl</td><td>Click a <code>kubectl</code> command to copy it.</td><td></td></tr>
       <tr><td>Shell</td><td>Open a shell in a container, in Terminal or iTerm.</td><td><kbd>⇧⌘S</kbd></td></tr>
       <tr><td>EKS</td><td>Paste your AWS keys or run <code>k9slop</code> from a terminal that has them. The paste dialog tells you whether <code>kubectl</code> gets a token or the keys themselves. k9slop keeps the keys only in memory, for up to eight hours.</td><td><kbd>⌥⌘K</kbd></td></tr>
@@ -179,15 +199,15 @@
       <tr><td>Themes</td><td>Choose from 16 themes, including Dracula, Nord and Solarized. Pinch to change the text size.</td><td></td></tr>
     </tbody>
   </table>
-  <p class="limits">Only pods can be deleted. Scaling and editing aren't supported. k9slop never changes your kubeconfig.</p>
+  <p class="limits">Only pods can be deleted. Editing isn't supported. k9slop never changes your kubeconfig.</p>
 </section>
 
 <section class="frame dialog" id="download" aria-labelledby="download-title">
   <span class="title">Download</span>
   <div class="download-head">
     <div>
-      <h2 id="download-title">k9slop 0.0.159</h2>
-      <p class="meta">Requires macOS 14 or later, Apple silicon and kubectl · 4 MB</p>
+      <h2 id="download-title">k9slop 0.0.161</h2>
+      <p class="meta">Requires macOS 14 or later, Apple silicon and kubectl · 5 MB</p>
     </div>
     <a class="button" href="https://github.com/iviv/k9slop.xyz/releases/latest/download/k9slop.zip">Download</a>
   </div>
