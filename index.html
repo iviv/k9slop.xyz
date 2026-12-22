@@ -63,7 +63,7 @@
   <img class="in-dark" src="img/lead.png" width="1600" height="1013" loading="lazy" alt="The pods in zoo on the left, with crashy selected. On the right, its Why? tab with the evidence, the restarts of the last two hours and the next steps.">
   <figcaption class="caption">
     <h3>Why does this pod keep crashing?</h3>
-    <p>The container in <code>crashy</code> has restarted 2,736 times in 14 days.</p>
+    <p>The container in <code>crashy</code> has restarted 2,998 times in 23 days.</p>
     <p>The <strong>Why?</strong> tab shows that its startup command ends with <code>exit 1</code>. A restart just runs the same command again.</p>
     <p class="keys"><kbd>Tab</kbd> other panel · <kbd>⌃Q</kbd> list and details · <kbd>F3</kbd> … <kbd>F7</kbd> details</p>
   </figcaption>
@@ -76,12 +76,12 @@
     <figure>
       <figcaption class="caption">
         <h3>Namespace overview</h3>
-        <p>Six pods are failing in <code>zoo</code>. Two more are pending.</p>
+        <p>Eleven pods are failing in <code>zoo</code>. Two more are pending.</p>
         <p>One of them, <code>greedy</code>, requests 64 CPUs. The only node has two.</p>
         <p class="keys"><kbd>⇧⌘O</kbd> overview · <kbd>↑</kbd> <kbd>↓</kbd> select · <kbd>↩</kbd> open Why?</p>
       </figcaption>
-      <div class="shot"><img class="in-light" src="img/overview-light.png" width="1600" height="1057" loading="lazy" alt="Overview of the zoo namespace: counts of pods, workloads and jobs, nine objects that need attention, the node's CPU and memory, and recent warnings.">
-        <img class="in-dark" src="img/overview.png" width="1600" height="1057" loading="lazy" alt="Overview of the zoo namespace: counts of pods, workloads and jobs, nine objects that need attention, the node's CPU and memory, and recent warnings."></div>
+      <div class="shot"><img class="in-light" src="img/overview-light.png" width="1600" height="1057" loading="lazy" alt="Overview of the zoo namespace: counts of pods, workloads and jobs, 13 objects that need attention, the node's CPU and memory, and recent warnings.">
+        <img class="in-dark" src="img/overview.png" width="1600" height="1057" loading="lazy" alt="Overview of the zoo namespace: counts of pods, workloads and jobs, 13 objects that need attention, the node's CPU and memory, and recent warnings."></div>
     </figure>
 
     <figure>
@@ -91,8 +91,8 @@
         <p>Search for <code>level:error payment</code> to find payment errors across all eight <code>shop</code> pods.</p>
         <p class="keys"><kbd>F5</kbd> logs · <kbd>s</kbd> pause · <kbd>/</kbd> search · <kbd>t</kbd> timestamps</p>
       </figcaption>
-      <div class="shot"><img class="in-light" src="img/logs-light.png" width="1600" height="1057" loading="lazy" alt="Logs from the eight shop pods. Each colour identifies a pod. Two payment errors are highlighted in red.">
-        <img class="in-dark" src="img/logs.png" width="1600" height="1057" loading="lazy" alt="Logs from the eight shop pods. Each colour identifies a pod. Two payment errors are highlighted in red."></div>
+      <div class="shot"><img class="in-light" src="img/logs-light.png" width="1600" height="1057" loading="lazy" alt="Logs from the eight shop pods. Each colour identifies a pod. One payment error is highlighted in red.">
+        <img class="in-dark" src="img/logs.png" width="1600" height="1057" loading="lazy" alt="Logs from the eight shop pods. Each colour identifies a pod. One payment error is highlighted in red."></div>
     </figure>
 
     <figure>
@@ -142,7 +142,7 @@
     <figure>
       <figcaption class="caption">
         <h3>Cordon a node</h3>
-        <p>After you cordon <code>k3s-s1</code>, no new pods start on it. The 58 pods already there keep running.</p>
+        <p>After you cordon <code>k3s-s1</code>, no new pods start on it. The 59 pods already there keep running.</p>
         <p>It's the only node in this cluster, so k9slop warns you, and Return cancels.</p>
         <p class="keys"><kbd>⌥⌘N</kbd> cordon or uncordon · <kbd>⌘↩</kbd> confirm</p>
       </figcaption>
@@ -176,7 +176,7 @@
       <figcaption class="caption">
         <h3>What changed</h3>
         <p>Timeline shows changes and events from the last 15 minutes in this namespace.</p>
-        <p>Revision 349 of <code>ledger</code> changed the <code>COLOUR</code> environment variable from <code>blue</code> to <code>red</code>.</p>
+        <p>Revision 601 of <code>ledger</code> changed the <code>COLOUR</code> environment variable from <code>blue</code> to <code>red</code>.</p>
         <p class="keys"><kbd>⇧⌘T</kbd> timeline</p>
       </figcaption>
       <div class="shot"><img class="in-light" src="img/timeline-light.png" width="1600" height="1057" loading="lazy" alt="Timeline for the zoo namespace. The ledger rollout lists the changed fields below the revision number.">
@@ -223,8 +223,8 @@
         <p>k9slop collects samples every 15 seconds while Usage is open. Dots mark gaps in the data.</p>
         <p class="keys"><kbd>⇧⌘U</kbd> usage</p>
       </figcaption>
-      <div class="shot"><img class="in-light" src="img/usage-light.png" width="1600" height="1057" loading="lazy" alt="CPU and memory graphs for the node and each running pod in zoo over the last 14 minutes.">
-        <img class="in-dark" src="img/usage.png" width="1600" height="1057" loading="lazy" alt="CPU and memory graphs for the node and each running pod in zoo over the last 14 minutes."></div>
+      <div class="shot"><img class="in-light" src="img/usage-light.png" width="1600" height="1057" loading="lazy" alt="CPU and memory graphs for the node and each running pod in zoo over the last 13 minutes.">
+        <img class="in-dark" src="img/usage.png" width="1600" height="1057" loading="lazy" alt="CPU and memory graphs for the node and each running pod in zoo over the last 13 minutes."></div>
     </figure>
 
     <figure>
