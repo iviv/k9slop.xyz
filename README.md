@@ -9,3 +9,4 @@ Download button points at the latest one.
 - `img/`: screenshots, taken by the app's own scripted runs on a throwaway k3s cluster (the zoo of made-up
   trouble), and the icons.
 - `fonts/`: JetBrains Mono (SIL Open Font License, `fonts/JetBrainsMono-OFL.txt`).
+- `theme.js`: the dark / system / light switch in the menu bar, the same copy on all three sites.
