@@ -59,7 +59,8 @@
 </section>
 
 <figure class="shot lead-shot">
-  <img src="img/lead.png" width="1600" height="1013" alt="The pods in zoo on the left, with crashy selected. On the right, its Why? tab with the evidence, the restarts of the last two hours and the next steps.">
+  <img class="in-light" src="img/lead-light.png" width="1600" height="1013" loading="lazy" alt="The pods in zoo on the left, with crashy selected. On the right, its Why? tab with the evidence, the restarts of the last two hours and the next steps.">
+  <img class="in-dark" src="img/lead.png" width="1600" height="1013" loading="lazy" alt="The pods in zoo on the left, with crashy selected. On the right, its Why? tab with the evidence, the restarts of the last two hours and the next steps.">
   <figcaption class="caption">
     <h3>Why does this pod keep crashing?</h3>
     <p>The container in <code>crashy</code> has restarted 2,736 times in 14 days.</p>
@@ -79,7 +80,8 @@
         <p>One of them, <code>greedy</code>, requests 64 CPUs. The only node has two.</p>
         <p class="keys"><kbd>⇧⌘O</kbd> overview · <kbd>↑</kbd> <kbd>↓</kbd> select · <kbd>↩</kbd> open Why?</p>
       </figcaption>
-      <div class="shot"><img src="img/overview.png" width="1600" height="1057" loading="lazy" alt="Overview of the zoo namespace: counts of pods, workloads and jobs, nine objects that need attention, the node's CPU and memory, and recent warnings."></div>
+      <div class="shot"><img class="in-light" src="img/overview-light.png" width="1600" height="1057" loading="lazy" alt="Overview of the zoo namespace: counts of pods, workloads and jobs, nine objects that need attention, the node's CPU and memory, and recent warnings.">
+        <img class="in-dark" src="img/overview.png" width="1600" height="1057" loading="lazy" alt="Overview of the zoo namespace: counts of pods, workloads and jobs, nine objects that need attention, the node's CPU and memory, and recent warnings."></div>
     </figure>
 
     <figure>
@@ -89,7 +91,8 @@
         <p>Search for <code>level:error payment</code> to find payment errors across all eight <code>shop</code> pods.</p>
         <p class="keys"><kbd>F5</kbd> logs · <kbd>s</kbd> pause · <kbd>/</kbd> search · <kbd>t</kbd> timestamps</p>
       </figcaption>
-      <div class="shot"><img src="img/logs.png" width="1600" height="1057" loading="lazy" alt="Logs from the eight shop pods. Each colour identifies a pod. Two payment errors are highlighted in red."></div>
+      <div class="shot"><img class="in-light" src="img/logs-light.png" width="1600" height="1057" loading="lazy" alt="Logs from the eight shop pods. Each colour identifies a pod. Two payment errors are highlighted in red.">
+        <img class="in-dark" src="img/logs.png" width="1600" height="1057" loading="lazy" alt="Logs from the eight shop pods. Each colour identifies a pod. Two payment errors are highlighted in red."></div>
     </figure>
 
     <figure>
@@ -99,7 +102,8 @@
         <p>Review the dry run and the command before you confirm. In a context marked <strong>PROD</strong>, type the workload name.</p>
         <p class="keys"><kbd>⇧⌘R</kbd> restart · <kbd>↩</kbd> confirm · <kbd>Esc</kbd> cancel</p>
       </figcaption>
-      <div class="shot"><img src="img/restart.png" width="1600" height="1074" loading="lazy" alt="The restart dialog for the Deployment web, with the annotation it changes, a successful dry run and the kubectl command."></div>
+      <div class="shot"><img class="in-light" src="img/restart-light.png" width="1600" height="1074" loading="lazy" alt="The restart dialog for the Deployment web, with the annotation it changes, a successful dry run and the kubectl command.">
+        <img class="in-dark" src="img/restart.png" width="1600" height="1074" loading="lazy" alt="The restart dialog for the Deployment web, with the annotation it changes, a successful dry run and the kubectl command."></div>
     </figure>
 
     <figure>
@@ -109,7 +113,8 @@
         <p>k9slop suggests going back to revision 3. Select another revision to see what it would change.</p>
         <p class="keys"><kbd>⌥⌘R</kbd> undo rollout · <kbd>↑</kbd> <kbd>↓</kbd> select a revision · <kbd>↩</kbd> confirm</p>
       </figcaption>
-      <div class="shot"><img src="img/undo.png" width="1600" height="1074" loading="lazy" alt="The dialog for undoing a rollout of the Deployment typo. It lists four revisions, with revision 3 selected, and shows the image changing from busybox:1.73 to busybox:1.37."></div>
+      <div class="shot"><img class="in-light" src="img/undo-light.png" width="1600" height="1074" loading="lazy" alt="The dialog for undoing a rollout of the Deployment typo. It lists four revisions, with revision 3 selected, and shows the image changing from busybox:1.73 to busybox:1.37.">
+        <img class="in-dark" src="img/undo.png" width="1600" height="1074" loading="lazy" alt="The dialog for undoing a rollout of the Deployment typo. It lists four revisions, with revision 3 selected, and shows the image changing from busybox:1.73 to busybox:1.37."></div>
     </figure>
 
     <figure>
@@ -119,7 +124,8 @@
         <p>If an autoscaler will change the number back, k9slop warns you first.</p>
         <p class="keys"><kbd>⌥⌘S</kbd> scale · <kbd>↑</kbd> <kbd>↓</kbd> change the number · <kbd>↩</kbd> confirm</p>
       </figcaption>
-      <div class="shot"><img src="img/scale.png" width="1600" height="1074" loading="lazy" alt="The dialog for scaling the StatefulSet db to 1 pod. It names the pods that stop, warns that the next kubectl apply puts 3 back, and shows the kubectl command."></div>
+      <div class="shot"><img class="in-light" src="img/scale-light.png" width="1600" height="1074" loading="lazy" alt="The dialog for scaling the StatefulSet db to 1 pod. It names the pods that stop, warns that the next kubectl apply puts 3 back, and shows the kubectl command.">
+        <img class="in-dark" src="img/scale.png" width="1600" height="1074" loading="lazy" alt="The dialog for scaling the StatefulSet db to 1 pod. It names the pods that stop, warns that the next kubectl apply puts 3 back, and shows the kubectl command."></div>
     </figure>
 
     <figure>
@@ -129,7 +135,8 @@
         <p>k9slop follows the new Job and tells you whether it completed or failed.</p>
         <p class="keys"><kbd>⌥⌘J</kbd> run now · <kbd>↩</kbd> confirm · <kbd>Esc</kbd> cancel</p>
       </figcaption>
-      <div class="shot"><img src="img/run.png" width="1600" height="1074" loading="lazy" alt="The dialog for running the CronJob nightly now. It shows the new Job's name, image and command, and the kubectl command."></div>
+      <div class="shot"><img class="in-light" src="img/run-light.png" width="1600" height="1074" loading="lazy" alt="The dialog for running the CronJob nightly now. It shows the new Job's name, image and command, and the kubectl command.">
+        <img class="in-dark" src="img/run.png" width="1600" height="1074" loading="lazy" alt="The dialog for running the CronJob nightly now. It shows the new Job's name, image and command, and the kubectl command."></div>
     </figure>
 
     <figure>
@@ -139,7 +146,8 @@
         <p>It's the only node in this cluster, so k9slop warns you, and Return cancels.</p>
         <p class="keys"><kbd>⌥⌘N</kbd> cordon or uncordon · <kbd>⌘↩</kbd> confirm</p>
       </figcaption>
-      <div class="shot"><img src="img/cordon.png" width="1600" height="1074" loading="lazy" alt="The dialog for cordoning the node k3s-s1. It warns that no other node can take pods and shows the field that changes and the kubectl command."></div>
+      <div class="shot"><img class="in-light" src="img/cordon-light.png" width="1600" height="1074" loading="lazy" alt="The dialog for cordoning the node k3s-s1. It warns that no other node can take pods and shows the field that changes and the kubectl command.">
+        <img class="in-dark" src="img/cordon.png" width="1600" height="1074" loading="lazy" alt="The dialog for cordoning the node k3s-s1. It warns that no other node can take pods and shows the field that changes and the kubectl command."></div>
     </figure>
 
     <figure>
@@ -149,7 +157,8 @@
         <p>If Kubernetes won't replace the pod, Return cancels the deletion. <kbd>⌘↩</kbd> confirms it.</p>
         <p class="keys"><kbd>F8</kbd> delete pod · <kbd>Esc</kbd> cancel</p>
       </figcaption>
-      <div class="shot"><img src="img/delete.png" width="1600" height="1074" loading="lazy" alt="The dialog for deleting a web pod. It says the pod has 30 seconds to stop and the other web pod is ready."></div>
+      <div class="shot"><img class="in-light" src="img/delete-light.png" width="1600" height="1074" loading="lazy" alt="The dialog for deleting a web pod. It says the pod has 30 seconds to stop and the other web pod is ready.">
+        <img class="in-dark" src="img/delete.png" width="1600" height="1074" loading="lazy" alt="The dialog for deleting a web pod. It says the pod has 30 seconds to stop and the other web pod is ready."></div>
     </figure>
 
     <figure>
@@ -159,7 +168,8 @@
         <p>The restart of <code>lonely</code> is stuck. Kubernetes can't schedule the new pod, so the old pod keeps running.</p>
         <p class="keys"><kbd>⌥⌘R</kbd> undo rollout · <kbd>F7</kbd> open Why? · <kbd>Esc</kbd> dismiss</p>
       </figcaption>
-      <div class="shot"><img src="img/follow.png" width="1600" height="721" loading="lazy" alt="The Deployment lonely with one running pod and one pending pod. A warning at the bottom of the window has Undo Rollout, Why? and Dismiss buttons."></div>
+      <div class="shot"><img class="in-light" src="img/follow-light.png" width="1600" height="721" loading="lazy" alt="The Deployment lonely with one running pod and one pending pod. A warning at the bottom of the window has Undo Rollout, Why? and Dismiss buttons.">
+        <img class="in-dark" src="img/follow.png" width="1600" height="721" loading="lazy" alt="The Deployment lonely with one running pod and one pending pod. A warning at the bottom of the window has Undo Rollout, Why? and Dismiss buttons."></div>
     </figure>
 
     <figure>
@@ -169,7 +179,8 @@
         <p>Revision 349 of <code>ledger</code> changed the <code>COLOUR</code> environment variable from <code>blue</code> to <code>red</code>.</p>
         <p class="keys"><kbd>⇧⌘T</kbd> timeline</p>
       </figcaption>
-      <div class="shot"><img src="img/timeline.png" width="1600" height="1057" loading="lazy" alt="Timeline for the zoo namespace. The ledger rollout lists the changed fields below the revision number."></div>
+      <div class="shot"><img class="in-light" src="img/timeline-light.png" width="1600" height="1057" loading="lazy" alt="Timeline for the zoo namespace. The ledger rollout lists the changed fields below the revision number.">
+        <img class="in-dark" src="img/timeline.png" width="1600" height="1057" loading="lazy" alt="Timeline for the zoo namespace. The ledger rollout lists the changed fields below the revision number."></div>
     </figure>
 
     <figure>
@@ -179,7 +190,8 @@
         <p>Select an object and press Return to see its connections.</p>
         <p class="keys"><kbd>F6</kbd> relationships</p>
       </figcaption>
-      <div class="shot"><img src="img/relations.png" width="1600" height="756" loading="lazy" alt="Map of the Deployment web, with its Ingress, Service, ReplicaSet, two pods, ConfigMap and ServiceAccount."></div>
+      <div class="shot"><img class="in-light" src="img/relations-light.png" width="1600" height="756" loading="lazy" alt="Map of the Deployment web, with its Ingress, Service, ReplicaSet, two pods, ConfigMap and ServiceAccount.">
+        <img class="in-dark" src="img/relations.png" width="1600" height="756" loading="lazy" alt="Map of the Deployment web, with its Ingress, Service, ReplicaSet, two pods, ConfigMap and ServiceAccount."></div>
     </figure>
 
     <figure>
@@ -189,7 +201,8 @@
         <p>If its pod is replaced, k9slop connects to another one.</p>
         <p class="keys"><kbd>⌥⌘P</kbd> port forward · <kbd>↩</kbd> confirm · <kbd>Esc</kbd> cancel</p>
       </figcaption>
-      <div class="shot"><img src="img/forward.png" width="1600" height="1074" loading="lazy" alt="The dialog for forwarding a port to the Service web. Port 80 of the Service goes to localhost:8080, and the dialog says that 8080 is free."></div>
+      <div class="shot"><img class="in-light" src="img/forward-light.png" width="1600" height="1074" loading="lazy" alt="The dialog for forwarding a port to the Service web. Port 80 of the Service goes to localhost:8080, and the dialog says that 8080 is free.">
+        <img class="in-dark" src="img/forward.png" width="1600" height="1074" loading="lazy" alt="The dialog for forwarding a port to the Service web. Port 80 of the Service goes to localhost:8080, and the dialog says that 8080 is free."></div>
     </figure>
 
     <figure>
@@ -199,7 +212,8 @@
         <p>Press <kbd>⌘↩</kbd> to open a result in the other panel.</p>
         <p class="keys"><kbd>⌘K</kbd> palette · <kbd>⌘P</kbd> an object · <kbd>⇧⌘P</kbd> a command</p>
       </figcaption>
-      <div class="shot"><img src="img/find.png" width="1600" height="1074" loading="lazy" alt="Search results for shop. The Deployment is the best match, above the pods and Secrets."></div>
+      <div class="shot"><img class="in-light" src="img/find-light.png" width="1600" height="1074" loading="lazy" alt="Search results for shop. The Deployment is the best match, above the pods and Secrets.">
+        <img class="in-dark" src="img/find.png" width="1600" height="1074" loading="lazy" alt="Search results for shop. The Deployment is the best match, above the pods and Secrets."></div>
     </figure>
 
     <figure>
@@ -209,7 +223,8 @@
         <p>k9slop collects samples every 15 seconds while Usage is open. Dots mark gaps in the data.</p>
         <p class="keys"><kbd>⇧⌘U</kbd> usage</p>
       </figcaption>
-      <div class="shot"><img src="img/usage.png" width="1600" height="1057" loading="lazy" alt="CPU and memory graphs for the node and each running pod in zoo over the last 14 minutes."></div>
+      <div class="shot"><img class="in-light" src="img/usage-light.png" width="1600" height="1057" loading="lazy" alt="CPU and memory graphs for the node and each running pod in zoo over the last 14 minutes.">
+        <img class="in-dark" src="img/usage.png" width="1600" height="1057" loading="lazy" alt="CPU and memory graphs for the node and each running pod in zoo over the last 14 minutes."></div>
     </figure>
 
     <figure>
@@ -219,7 +234,8 @@
         <p>Check whether you can read logs, or restart and scale workloads, in this namespace.</p>
         <p class="keys"><kbd>⇧⌘I</kbd> who am I</p>
       </figcaption>
-      <div class="shot"><img src="img/who.png" width="1600" height="1074" loading="lazy" alt="Details for system:admin: its groups, certificate expiry date, context, kubeconfig and permissions in zoo."></div>
+      <div class="shot"><img class="in-light" src="img/who-light.png" width="1600" height="1074" loading="lazy" alt="Details for system:admin: its groups, certificate expiry date, context, kubeconfig and permissions in zoo.">
+        <img class="in-dark" src="img/who.png" width="1600" height="1074" loading="lazy" alt="Details for system:admin: its groups, certificate expiry date, context, kubeconfig and permissions in zoo."></div>
     </figure>
 
   </div>
